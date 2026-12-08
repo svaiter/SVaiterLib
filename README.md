@@ -40,6 +40,15 @@ only makes the theorems that carry it vacuous, visibly.
   (`Semialgebraic.exists_lojasiewicz`), the finiteness theorem for closed and open semialgebraic sets
   (`Semialgebraic.exists_eq_iUnion_iInter_nonneg`, `Semialgebraic.exists_eq_iUnion_iInter_pos`).
   This was the `Semialgebraic` repository; its development notes are in `notes/semialgebraic/`.
+* `SVaiterLib/OnlineLearning` (namespace `OnlineLearning`): probability vectors and softmax on a finite type, with
+  concentration on the argmax set (`OnlineLearning.softmax_argmax_concentration`) and the `|η|`-Lipschitz bound
+  (`OnlineLearning.lipschitzWith_softmax_smul`); expert aggregation, regret and the EWA regret bound
+  (`OnlineLearning.ewa_regret_le`, `OnlineLearning.ewa_regret_le_opt`).
+* `SVaiterLib/Probability` (namespace `SVaiterLib.Probability`): two-sided Hoeffding with a finite union bound
+  (`SVaiterLib.Probability.measureReal_exists_abs_sum_sub_integral_ge_le`), independence of functions of disjoint
+  blocks of coordinates under `infinitePi` (`SVaiterLib.Probability.iIndepFun_of_dependsOn_blocks`), conditioning
+  on the past in `infinitePi` over `ℕ` (`SVaiterLib.Probability.integral_prod_eval_of_dependsOnLT`).
+  Both come from the formalization of [jaffard2026chani](https://github.com/svaiter/jaffard2026chani).
 
 ## Build
 
