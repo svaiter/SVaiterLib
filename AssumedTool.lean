@@ -12,7 +12,9 @@ For each declaration, prints a JSON object with
 * `hypotheses`: the `SVaiterLib.Assumed` classes appearing in the types of its binders;
 * `uses`: the `SVaiterLib.Assumed` classes reachable from its type or proof, transitively;
 * `instances`: the instances of `Assumed` classes its proof uses, transitively;
-* `axioms`: the axioms it depends on (as `#print axioms`).
+* `axioms`: the axioms it depends on (as `#print axioms`);
+* `library`: the SVaiterLib declarations (outside `SVaiterLib.Assumed`) reachable from its type or proof,
+  transitively, without compiler-generated auxiliary names, each with its module.
 
 A declaration is fully proved when `axioms` ⊆ {propext, Classical.choice, Quot.sound} and every class in `uses`
 is discharged by an instance in `instances`. The explorer reads only this output (CONVENTIONS §3.2.7).
@@ -38,6 +40,14 @@ partial def binderConstants : Expr → NameSet → NameSet
   | .mdata _ e, acc => binderConstants e acc
   | _, acc => acc
 
+def moduleOf? (env : Environment) (n : Name) : Option Name :=
+  (env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!
+
+/-- A user-facing declaration of SVaiterLib, outside the assumed results. -/
+def isLibraryDecl (env : Environment) (n : Name) : Bool :=
+  !n.isInternalDetail && !assumedRoot.isPrefixOf n &&
+    (moduleOf? env n).any fun m => (`SVaiterLib).isPrefixOf m && !assumedRoot.isPrefixOf m
+
 def isAssumedInstance (env : Environment) (n : Name) : Bool :=
   Meta.isInstanceCore env n &&
     match env.find? n with
@@ -49,12 +59,14 @@ structure State where
   axioms : Array Name := #[]
   classes : NameSet := {}
   instances : NameSet := {}
+  library : NameSet := {}
 
 partial def visit (env : Environment) (n : Name) : StateM State Unit := do
   if (← get).visited.contains n then return
   modify fun s => { s with visited := s.visited.insert n }
   if isAssumedClass env n then modify fun s => { s with classes := s.classes.insert n }
   if isAssumedInstance env n then modify fun s => { s with instances := s.instances.insert n }
+  if isLibraryDecl env n then modify fun s => { s with library := s.library.insert n }
   let visitExpr (e : Expr) : StateM State Unit := e.getUsedConstants.forM (visit env)
   match env.find? n with
   | some (.axiomInfo v) => modify fun s => { s with axioms := s.axioms.push n }; visitExpr v.type
@@ -80,7 +92,10 @@ def report (env : Environment) (n : Name) : Json :=
       ("hypotheses", sortedStrings hyps.eraseDups),
       ("uses", sortedStrings s.classes.toList),
       ("instances", sortedStrings s.instances.toList),
-      ("axioms", sortedStrings s.axioms.toList)]
+      ("axioms", sortedStrings s.axioms.toList),
+      ("library", Json.arr ((s.library.toList.toArray.qsort (·.toString < ·.toString)).map fun d =>
+        Json.mkObj [("name", Json.str d.toString),
+          ("module", Json.str ((moduleOf? env d).map toString |>.getD ""))]))]
 
 def listClasses (env : Environment) : IO Json := do
   let mut classes : Array Name := #[]
