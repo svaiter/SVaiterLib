@@ -1,4 +1,4 @@
-import Semialgebraic.Growth.Main
+import SVaiterLib.Semialgebraic.Growth.Main
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Algebra.GroupWithZero

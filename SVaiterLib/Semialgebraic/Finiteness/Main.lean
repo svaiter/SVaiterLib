@@ -1,5 +1,5 @@
-import Semialgebraic.Finiteness.Lojasiewicz
-import Semialgebraic.Finiteness.Cells
+import SVaiterLib.Semialgebraic.Finiteness.Lojasiewicz
+import SVaiterLib.Semialgebraic.Finiteness.Cells
 import Mathlib.SetTheory.Cardinal.NatCard
 
 /-!

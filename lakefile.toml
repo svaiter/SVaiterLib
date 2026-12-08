@@ -1,11 +1,20 @@
-name = "Semialgebraic"
-defaultTargets = ["Semialgebraic"]
+name = "SVaiterLib"
+defaultTargets = ["SVaiterLib", "assumed"]
 
 [leanOptions]
 autoImplicit = false
 
+# Shared library of the formalized preprints of S. Vaiter (https://github.com/svaiter/mypubs).
+# `SVaiterLib.Assumed.*` : assumed literature results, as Prop classes (no instance);
+# `SVaiterLib.Assumed.Proofs.*` : their proofs, as instances; everything else : ordinary mathematics.
 [[lean_lib]]
-name = "Semialgebraic"
+name = "SVaiterLib"
+
+# `lake exe assumed`: assumed results, instances and axioms of declarations, extracted from Lean.
+[[lean_exe]]
+name = "assumed"
+root = "AssumedTool"
+supportInterpreter = true
 
 # Mathlib is pinned to the commit recorded in TauCeti's manifest at the pinned TauCeti commit,
 # so that both olean caches hit.
@@ -18,8 +27,3 @@ rev = "1b1ccf4b088b32fa3f23f2de1127433254a81e1e"
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "2c9b12be26ca8efd0c54851aead7b7a6553f7f5c"
-
-# Compile-time checks that the interface theorems have the shape of the HardnessBilevel assumption classes.
-[[lean_lib]]
-name = "SemialgebraicCheck"
-globs = ["SemialgebraicCheck.+"]

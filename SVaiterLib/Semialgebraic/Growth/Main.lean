@@ -1,5 +1,5 @@
-import Semialgebraic.Growth.OneVar
-import Semialgebraic.Growth.IsLUB
+import SVaiterLib.Semialgebraic.Growth.OneVar
+import SVaiterLib.Semialgebraic.Growth.IsLUB
 
 /-!
 # Polynomial growth of semialgebraic functions (plan id G4, §4.3)

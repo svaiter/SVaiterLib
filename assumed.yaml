@@ -1,0 +1,52 @@
+# Registry of assumed literature results (schema: https://github.com/svaiter/mypubs/blob/main/schemas/assumed.schema.json).
+# One entry per class of namespace SVaiterLib.Assumed; scripts/check.sh checks the bijection and the statuses.
+
+assumed:
+  - class: SVaiterLib.Assumed.TarskiSeidenberg
+    module: SVaiterLib.Assumed.TarskiSeidenberg
+    citation:
+      reference: "S. Basu, R. Pollack, M.-F. Roy. Algorithms in Real Algebraic Geometry. Springer, 2006."
+      locator: "Tarski–Seidenberg principle (exact number not checked)"
+      locator_checked: false
+      cited_by: "arXiv:2407.12372v2, Theorem 2.3 (no locator; general reference [realgeoalg])"
+    literature_statement: >-
+      Let $S \subseteq \mathbb{R}^n$ be a semi-algebraic set and $\pi : \mathbb{R}^n \to \mathbb{R}^{n-1}$ the
+      projection onto the first $n-1$ coordinates. Then $\pi(S)$ is semi-algebraic.
+    fidelity: >-
+      Projection forgetting a finite family of coordinates indexed by $\beta$ at once (iterate of the
+      one-coordinate statement). Semialgebraicity is TauCeti's predicate over $\mathbb{R}$.
+    status: proved
+    proof_module: SVaiterLib.Assumed.Proofs.TarskiSeidenberg
+
+  - class: SVaiterLib.Assumed.FinitenessTheorem
+    module: SVaiterLib.Assumed.FinitenessTheorem
+    citation:
+      reference: "R. Benedetti, J.-J. Risler. Real Algebraic and Semi-algebraic Sets. Hermann, Paris, 1990."
+      locator: "Exercise 2.5.7"
+      locator_checked: false
+      cited_by: "arXiv:2407.12372v2, Proposition 2.4"
+    literature_statement: >-
+      Every closed semi-algebraic set $S \subseteq \mathbb{R}^n$ can be written
+      $S = \bigcup_{i \in I} \bigcap_{j \in J} \{x \in \mathbb{R}^n \mid P_{ij}(x) \ge 0\}$
+      with polynomials $P_{ij}$ and finite index sets $I, J$.
+    fidelity: "Same statement, with $I = \mathrm{Fin}\ I$ and $J = \mathrm{Fin}\ J$ and coordinates indexed by any finite type."
+    status: proved
+    proof_module: SVaiterLib.Assumed.Proofs.FinitenessTheorem
+
+  - class: SVaiterLib.Assumed.PolynomialGrowth
+    module: SVaiterLib.Assumed.PolynomialGrowth
+    citation:
+      reference: "L. van den Dries, C. Miller. Geometric categories and o-minimal structures. Duke Math. J. 84(2):497–540, 1996."
+      locator: "Section 4.12"
+      locator_checked: false
+      cited_by: "arXiv:2407.12372v2, Proposition 2.5"
+    literature_statement: >-
+      For every semi-algebraic function $f : \mathbb{R}^n \to \mathbb{R}$ there exist $N \in \mathbb{N}$ and $C$ such
+      that $|f(x)| \le \|x\|^N$ for all $\|x\| \ge C$.
+    corrected_statement: >-
+      As stated (the version cited in arXiv:2407.12372v2) the statement is false for $n \ge 2$: $f(x) = 1/(x_1 - x_2)$
+      off the diagonal and $0$ on it is semi-algebraic and unbounded on every sphere. The class assumes in addition
+      that $f$ is bounded on bounded sets, and concludes $|f(x)| \le B + (1 + \|x\|^2)^M$ for all $x$.
+    fidelity: "Corrected statement (see corrected_statement); the conclusion is global, which is equivalent under the added hypothesis."
+    status: proved
+    proof_module: SVaiterLib.Assumed.Proofs.PolynomialGrowth
