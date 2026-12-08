@@ -9,7 +9,7 @@ lake exe assumed --import M [--import M]... decl...          # per declaration: 
 ```
 
 For each declaration, prints a JSON object with
-* `hypotheses`: the `SVaiterLib.Assumed` classes appearing in its type (its binders);
+* `hypotheses`: the `SVaiterLib.Assumed` classes appearing in the types of its binders;
 * `uses`: the `SVaiterLib.Assumed` classes reachable from its type or proof, transitively;
 * `instances`: the instances of `Assumed` classes its proof uses, transitively;
 * `axioms`: the axioms it depends on (as `#print axioms`).
@@ -31,6 +31,12 @@ def isAssumedClass (env : Environment) (n : Name) : Bool :=
 /-- Head constant of the conclusion of a (possibly dependent) function type. -/
 def conclusionHead? (t : Expr) : Option Name :=
   t.getForallBody.getAppFn.constName?
+
+/-- Constants occurring in the binder types (the hypotheses) of a function type, not in its conclusion. -/
+partial def binderConstants : Expr → NameSet → NameSet
+  | .forallE _ d b _, acc => binderConstants b (d.getUsedConstants.foldl (·.insert ·) acc)
+  | .mdata _ e, acc => binderConstants e acc
+  | _, acc => acc
 
 def isAssumedInstance (env : Environment) (n : Name) : Bool :=
   Meta.isInstanceCore env n &&
@@ -68,7 +74,7 @@ def report (env : Environment) (n : Name) : Json :=
   match env.find? n with
   | none => Json.mkObj [("error", Json.str s!"unknown declaration {n}")]
   | some ci =>
-    let hyps := ci.type.getUsedConstants.toList.filter (isAssumedClass env)
+    let hyps := (binderConstants ci.type {}).toList.filter (isAssumedClass env)
     let ((), s) := (visit env n).run {}
     Json.mkObj [
       ("hypotheses", sortedStrings hyps.eraseDups),
