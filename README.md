@@ -49,6 +49,17 @@ only makes the theorems that carry it vacuous, visibly.
   blocks of coordinates under `infinitePi` (`SVaiterLib.Probability.iIndepFun_of_dependsOn_blocks`), conditioning
   on the past in `infinitePi` over `ℕ` (`SVaiterLib.Probability.integral_prod_eval_of_dependsOnLT`).
   Both come from the formalization of [jaffard2026chani](https://github.com/svaiter/jaffard2026chani).
+* `SVaiterLib/Matrix`, `SVaiterLib/Analysis`, `SVaiterLib/Optimization`, `SVaiterLib/Order` (namespace
+  `SVaiterLib`), for vectors `ι → ℝ` and `Matrix`:
+  `ℓ^r` norms `vnorm`, `l1`, `l2` and the induced `(r, s)` operator norm `opNorm` with its characterizations
+  (`Matrix/Norms`); the Moore–Penrose inverse `pinv` at matrix level (`Matrix/Pinv`, from TauCeti); range/kernel
+  duality and the dot-product orthogonal complement `dotOrth` (`Matrix/Orthogonal`); `U (UᵀΦᵀΦU)⁻¹ Uᵀ` as the
+  inverse of `ΦᵀΦ` on a subspace (`Matrix/Galerkin`); attainment, convexity and Lipschitz bounds for
+  `infDist` to a subspace (`Analysis/InfDist`); minimizers of coercive functions on a subspace
+  (`Analysis/Existence`); signs and the `ℓ¹` subdifferential (`Optimization/Sign`); first-order conditions for
+  `½ xᵀQx − bᵀx + λ‖Bx‖₁` on a subspace, `SVaiterLib.isMinOn_iff_exists_subgrad` (`Optimization/FirstOrder`);
+  consecutive elements of a `Finset` (`Order/Consecutive`).
+  They come from the formalization of [vaiter2013robust](https://github.com/svaiter/vaiter2013robust).
 
 ## Build
 

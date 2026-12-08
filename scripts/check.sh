@@ -7,7 +7,7 @@ fail() { echo "FAIL: $*"; exit 1; }
 
 echo "== build =="
 lake build 2>&1 | grep -E "error|Build completed" || true
-lake build >/dev/null 2>&1 || fail "build"
+LAKE_ARTIFACT_CACHE=false lake build >/dev/null 2>&1 || fail "build"  # materialize oleans for `lake exe assumed`
 
 echo "== forbidden tokens =="
 pat='\b(sorry|admit|native_decide|implemented_by|extern)\b|^\s*(private\s+|protected\s+)?(axiom|unsafe)\b|set_option\s+debug\.'

@@ -1,8 +1,17 @@
+import SVaiterLib.Analysis.Existence
+import SVaiterLib.Analysis.InfDist
 import SVaiterLib.Assumed
 import SVaiterLib.Assumed.Proofs
-import SVaiterLib.OnlineLearning.Softmax
+import SVaiterLib.Matrix.Galerkin
+import SVaiterLib.Matrix.Norms
+import SVaiterLib.Matrix.Orthogonal
+import SVaiterLib.Matrix.Pinv
 import SVaiterLib.OnlineLearning.ExpertAggregation
 import SVaiterLib.OnlineLearning.RegretMixture
+import SVaiterLib.OnlineLearning.Softmax
+import SVaiterLib.Optimization.FirstOrder
+import SVaiterLib.Optimization.Sign
+import SVaiterLib.Order.Consecutive
 import SVaiterLib.Probability.BlockIndep
 import SVaiterLib.Probability.HoeffdingUnion
 import SVaiterLib.Probability.PastFubini
@@ -30,4 +39,9 @@ Mathlib and TauCeti.
 * `SVaiterLib.Probability` — two-sided Hoeffding with a finite union bound, independence of functions of disjoint
   blocks of an infinite product measure, conditioning on the past in `infinitePi` (namespace
   `SVaiterLib.Probability`).
+* `SVaiterLib.Matrix`, `SVaiterLib.Analysis`, `SVaiterLib.Optimization`, `SVaiterLib.Order` — `ℓ^r` and induced
+  `(r, s)` operator norms of real matrices, the Moore–Penrose inverse and dot-product orthogonality, the inverse of
+  `ΦᵀΦ` on a subspace, distance to a subspace, existence of minimizers of coercive functions, signs and the `ℓ¹`
+  subdifferential, first-order conditions for `½ xᵀQx − bᵀx + λ‖Bx‖₁` on a subspace, consecutive elements of a
+  finite set (namespace `SVaiterLib`).
 -/
