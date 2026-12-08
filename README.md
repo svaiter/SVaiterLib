@@ -43,7 +43,7 @@ only makes the theorems that carry it vacuous, visibly.
 
 ## Build
 
-Lean `leanprover/lean4:v4.36.0-rc2`, Mathlib `1b1ccf4b`, TauCeti `2c9b12be` (pinned in `lakefile.toml`).
+Requires `uv` (for the registry check). Lean `leanprover/lean4:v4.36.0-rc2`, Mathlib `1b1ccf4b`, TauCeti `2c9b12be` (pinned in `lakefile.toml`).
 
 ```sh
 scripts/setup.sh     # once: Mathlib oleans, mappings of TauCeti's olean cache

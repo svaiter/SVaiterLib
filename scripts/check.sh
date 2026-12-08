@@ -19,15 +19,10 @@ echo "none"
 
 echo "== registry assumed.yaml <-> Lean =="
 list="$(lake exe assumed --list --import SVaiterLib)"
-python3 - "$list" <<'PY'
-import json, re, sys
+uv run --quiet --with pyyaml python -I - "$list" <<'PY'
+import json, sys, yaml
 lean = json.loads(sys.argv[1])
-text = open("assumed.yaml").read()
-entries = re.split(r"\n  - ", "\n" + text.split("\nassumed:", 1)[1])[1:]
-reg = {}
-for e in entries:
-    get = lambda k: (re.search(rf"^\s*{k}:\s*(\S+)", e, re.M) or [None, None])[1]
-    reg[get("class")] = {"status": get("status"), "proof_module": get("proof_module"), "module": get("module")}
+reg = {e["class"]: e for e in yaml.safe_load(open("assumed.yaml"))["assumed"]}
 errs = []
 for c in sorted(set(lean) - set(reg)): errs.append(f"class {c} missing from assumed.yaml")
 for c in sorted(set(reg) - set(lean)): errs.append(f"registry entry {c} has no Lean class")
@@ -42,6 +37,8 @@ for c in sorted(set(lean) & set(reg)):
             errs.append(f"{c}: instance {i['name']} declared in {i['module']}, outside SVaiterLib.Assumed.Proofs")
     if r["status"] == "proved" and not inst: errs.append(f"{c}: status proved but no instance")
     if r["status"] == "open" and inst: errs.append(f"{c}: status open but instance {inst}")
+    if r["status"] == "proved" and r.get("proof_module") not in [i["module"] for i in l["instances"]]:
+        errs.append(f"{c}: proof_module {r.get('proof_module')} does not declare the instance")
 print("\n".join(errs) or f"ok: {len(lean)} assumed results, registry consistent")
 sys.exit(1 if errs else 0)
 PY

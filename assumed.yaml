@@ -29,7 +29,8 @@ assumed:
       Every closed semi-algebraic set $S \subseteq \mathbb{R}^n$ can be written
       $S = \bigcup_{i \in I} \bigcap_{j \in J} \{x \in \mathbb{R}^n \mid P_{ij}(x) \ge 0\}$
       with polynomials $P_{ij}$ and finite index sets $I, J$.
-    fidelity: "Same statement, with $I = \mathrm{Fin}\ I$ and $J = \mathrm{Fin}\ J$ and coordinates indexed by any finite type."
+    fidelity: >-
+      Same statement, with $I = \mathrm{Fin}\ I$ and $J = \mathrm{Fin}\ J$ and coordinates indexed by any finite type.
     status: proved
     proof_module: SVaiterLib.Assumed.Proofs.FinitenessTheorem
 
@@ -47,6 +48,8 @@ assumed:
       As stated (the version cited in arXiv:2407.12372v2) the statement is false for $n \ge 2$: $f(x) = 1/(x_1 - x_2)$
       off the diagonal and $0$ on it is semi-algebraic and unbounded on every sphere. The class assumes in addition
       that $f$ is bounded on bounded sets, and concludes $|f(x)| \le B + (1 + \|x\|^2)^M$ for all $x$.
-    fidelity: "Corrected statement (see corrected_statement); the conclusion is global, which is equivalent under the added hypothesis."
+    fidelity: >-
+      Corrected statement (see corrected_statement); the conclusion is global, which is equivalent under the added
+      hypothesis.
     status: proved
     proof_module: SVaiterLib.Assumed.Proofs.PolynomialGrowth
