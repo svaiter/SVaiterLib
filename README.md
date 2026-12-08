@@ -51,3 +51,7 @@ scripts/setup.sh     # once: Mathlib oleans, mappings of TauCeti's olean cache
 lake build
 scripts/check.sh     # build, forbidden tokens, registry <-> Lean, axioms of the proofs
 ```
+
+## License
+
+[Apache-2.0](LICENSE).
