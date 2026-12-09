@@ -1,7 +1,9 @@
 /- Ported to SVaiterLib from PaperLib (google-deepmind/formal-papers, Apache-2.0), commit
 b2c4f738f3933a9eb0929fd7f27a98fd92eaa729, file `PaperLib/Optimization/VariationalAnalysis/ClarkeInverse.lean`:
 https://github.com/google-deepmind/formal-papers/blob/b2c4f738f3933a9eb0929fd7f27a98fd92eaa729/PaperLib/Optimization/VariationalAnalysis/ClarkeInverse.lean
-Changes: `PaperLib.*` imports renamed to `SVaiterLib.PaperLib.*`; anything else is listed below. -/
+Changes: `PaperLib.*` imports renamed to `SVaiterLib.PaperLib.*`; anything else is listed below.
+* The private copy of `bouligandJacobianAvoid` is removed: the identical definition is now public in
+  `ClarkeJacobian.lean`. -/
 module
 
 public import SVaiterLib.PaperLib.Optimization.VariationalAnalysis.ClarkeJacobian
@@ -380,10 +382,6 @@ end ElementaryCalculus
 
 section FiniteDimCalculus
 
-private def bouligandJacobianAvoid {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (G : E → F) (S : Set E) (x : E) : Set (E →L[ℝ] F) :=
-  {M | ∃ u : ℕ → E, Tendsto u atTop (𝓝 x) ∧ (∀ k, u k ∉ S ∧ DifferentiableAt ℝ G (u k)) ∧
-    Tendsto (fun k ↦ fderiv ℝ G (u k)) atTop (𝓝 M)}
 private lemma measure_not_diff_eq_zero_ball {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [Measure.IsAddHaarMeasure μ]
