@@ -60,10 +60,24 @@ only makes the theorems that carry it vacuous, visibly.
   `½ xᵀQx − bᵀx + λ‖Bx‖₁` on a subspace, `SVaiterLib.isMinOn_iff_exists_subgrad` (`Optimization/FirstOrder`);
   consecutive elements of a `Finset` (`Order/Consecutive`).
   They come from the formalization of [vaiter2013robust](https://github.com/svaiter/vaiter2013robust).
+* `SVaiterLib/Conservative` (namespace `SVaiterLib.Conservative`): conservative set-valued fields and conservative
+  mappings, a formalization of J. Bolte, E. Pauwels, *Conservative set valued fields, automatic differentiation,
+  stochastic gradient method and deep learning* (arXiv:1909.10300v4), including the Clarke subdifferential
+  (`SVaiterLib.clarkeGrad`, `Analysis/Clarke`), the a.e. gradient theorem, calculus rules, path-differentiable
+  and definable functions, variational stratifications (Theorems 3 and 5), Morse–Sard, KL and finite length for
+  definable conservative fields, automatic differentiation and backpropagation, and mini-batch SGD convergence.
+  Correspondence table and statement observations in `notes/conservative/`.
+* `SVaiterLib/OMinimal` (namespace `SVaiterLib.OMinimal`): o-minimal dimension, `C¹` cell decompositions as
+  submanifolds, definable tangent projections, the Whitney (a) bad-set lemma and Whitney `C¹` stratifications
+  adapted to finitely many definable sets and to a definable continuous function
+  (`SVaiterLib.OMinimal.exists_whitneyStratification`).
+* `SVaiterLib/PaperLib` (original namespaces): modules ported from PaperLib
+  ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers), Apache-2.0) with attribution
+  in each file header (o-minimal structures and cell decomposition, Clarke subdifferential and Jacobians).
 
 ## Build
 
-Requires `uv` (for the registry check). Lean `leanprover/lean4:v4.36.0-rc2`, Mathlib `1b1ccf4b`, TauCeti `2c9b12be` (pinned in `lakefile.toml`).
+Requires `uv` (for the registry check). Lean `leanprover/lean4:v4.36.0`, Mathlib `fc4f59e5`, TauCeti `d91980bd` (pinned in `lakefile.toml`).
 
 ```sh
 scripts/setup.sh     # once: Mathlib oleans, mappings of TauCeti's olean cache

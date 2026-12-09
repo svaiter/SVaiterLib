@@ -153,8 +153,16 @@ definable, pairwise disjoint C¹ submanifolds whose union is exactly the set whe
 differentiable, by Theorem 1 + dimension theory + cell decomposition (no variational stratification needed). In a
 general o-minimal structure "smooth" can only mean `C^k` for a fixed finite `k`.
 
+## Not formalized
+
+* `C^r` strata for `r > 1` (Theorems 3, 5, Corollaries 6–7): only `C¹` cell decompositions are available
+  (`OMinimal/Cells`); PaperLib's `exists_cellPartition_smooth_fin` would give `C^k` cells.
+* Remark 2, converse direction (zero Aumann integral along loops implies conservativity).
+* Corollary 8 for the `BP_J`-critical set itself (see O15; false in general).
+
 ## Sources and attribution
 
 * PaperLib (google-deepmind/formal-papers, Apache-2.0): material ported with attribution, file by file.
-* lean-OMIN (github.com/tonysf/lean-OMIN): no licence file as of 2026-12-02 (commit 6fb90e5), so no code is copied;
-  mathematical arguments are re-derived and cited.
+* lean-OMIN (github.com/tonysf/lean-OMIN): no licence file as of 2026-12-02 (commit 6fb90e5), so no code is copied.
+  It is cited in `SVaiterLib/OMinimal/Dimension.lean`, whose dimension argument is compared with it; the Whitney
+  (a) bad-set lemma (`OMinimal/BadSetLemma`) follows Kurdyka–Raby / Łoi / van den Dries–Miller 4.8, not lean-OMIN.
