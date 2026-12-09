@@ -35,7 +35,7 @@ All names are in namespace `SVaiterLib.Conservative` unless written in full. "Pr
 | Corollary 3 (cor:clarkeCharacterization) | `isPathDifferentiable_tfae`, `IsConservativeFieldFor.of_clarkeGrad` (Valadier) | exact (O7) |
 | Corollary 4 (integrability) | `exists_sub_eq_const_of_clarkeGrad_subset` | exact |
 | Proposition 3 (i)–(iii) | `isPathDifferentiable_of_convexOn`, `_of_concaveOn`, `_of_isClarkeRegularAt`, `_of_neg_isClarkeRegularAt`, `_of_isProxRegularAt`, `_of_neg_isProxRegularAt` | generalized (locally Lipschitz) |
-| Proposition 3 (iv) | PENDING (needs Whitney stratifications) | |
+| Proposition 3 (iv) | `isPathDifferentiable_of_definable` | exact (conditional on the Whitney bad-set lemmas, in progress) |
 | Example end of §3.2 | `isConservativeFieldFor_exoticField` | exact |
 | Definition 5 (def:DIjacobian) | `IsConservativeMappingFor` | exact |
 | Remark 4, Lemma 3 | `IsConservativeFieldFor.isConservativeMappingFor`, `isConservativeMappingFor_rowAggregate` | exact |
@@ -46,9 +46,9 @@ All names are in namespace `SVaiterLib.Conservative` unless written in full. "Pr
 | §4.1 o-minimal structure | `IsPaperOMinimal`, `isPaperOMinimal_iff` (= `Real.IsOMinimalCollection`), `isPaperOMinimal_semialgebraic` | exact |
 | §4.1 stratifications, Whitney (a) | `IsSubmanifold`, `tangentSpace`, `IsStratification`, `HasWhitneyA` (`Tame/Stratification`) | clarified (encoding) |
 | Definition 6 (def:projectionFormula) | `HasVariationalStratification` | exact |
-| Theorem 3 (th:stratification) | `image_starProjection_clarkeGrad`, `hasVariationalStratification_clarkeGrad` (given the stratification); existence PENDING | partial |
+| Theorem 3 (th:stratification) | `hasVariationalStratification_clarkeGrad_of_definable`; analytic part `image_starProjection_clarkeGrad` | specialized (C¹; conditional on the Whitney bad-set lemmas, in progress) |
 | Theorem 4 (th:projImpliesChainRule) | `isConservativeFieldFor_of_hasVariationalStratification`, `chainRuleAlong_of_projection` | clarified (O8) |
-| Theorem 5 (t:var) | PENDING | |
+| Theorem 5 (t:var) | `IsConservativeFieldFor.hasVariationalStratification_of_definable` | specialized (C¹; conditional on the Whitney bad-set lemmas, in progress) |
 | Theorem 6 (th:morseSard) | `finite_criticalValues` | exact |
 | Theorem 7 (th:KLinequality) | `exists_KL` (also `exists_KL_of_norm_le`) | exact |
 | Theorem 8 (th:finiteLength) | `finiteLength` | corrected (O11) |
@@ -114,7 +114,13 @@ the stratification of the *graph* of `f` (as in Bolte–Daniilidis–Lewis–Shi
 where the selection `H` is continuous before integrating it; the uniform bound needs the function to be stratified
 first. (b) "`D − grad f` is convex valued" is unjustified (`D` is not assumed convex) and unused. (c) The exhaustion
 produces a definable partition with the projection formula; the final refinement to a Whitney stratification is not
-mentioned (it preserves the formula since `P_{T'} P_T = P_{T'}` for `T' ⊆ T`).
+mentioned (it preserves the formula since `P_{T'} P_T = P_{T'}` for `T' ⊆ T`), and the recursion on lower-dimensional
+pieces `R` needs `P_{T R} D` to satisfy the chain rule along curves in `R`, which is not argued. The Lean proof
+follows the paper's "Alternative proof" remark instead: pulling `D` back through a global graph chart of each
+stratum and applying Theorem 1 shows that the set `pfBad M f D` of points where some `v ∈ D x` is not a gradient of
+`f` along `M` is definable of lower dimension; being good is monotone under taking subsets, so any refinement
+(including the Whitney one) keeps the projection formula. Theorem 5 is stated for `C¹` strata (the theorem claims
+`C^r`; the proof does not address higher regularity).
 
 **O11. Theorem 8 (th:finiteLength).** The statement assumes only "`D` a definable conservative field"; the proof
 applies Theorem 7 to a potential, which must be definable, and the paper's own Remark (Definability) says a potential
