@@ -60,6 +60,18 @@ only makes the theorems that carry it vacuous, visibly.
   `½ xᵀQx − bᵀx + λ‖Bx‖₁` on a subspace, `SVaiterLib.isMinOn_iff_exists_subgrad` (`Optimization/FirstOrder`);
   consecutive elements of a `Finset` (`Order/Consecutive`).
   They come from the formalization of [vaiter2013robust](https://github.com/svaiter/vaiter2013robust).
+* Smooth bilevel optimization and uniform sampling (namespace `SVaiterLib`, `SVaiterLib.Probability`): quadratic
+  Taylor bound for a Lipschitz derivative (`Analysis/LipschitzDeriv`); inverses of coercive operators
+  (`Analysis/CoerciveOperator`); partial gradients and Hessian blocks on `E × X`, `SVaiterLib.partialGrad₁`,
+  `SVaiterLib.partialHess₁₁`, … with Lipschitz bounds and commutation with finite averages
+  (`Analysis/PartialDeriv`); the argmin map of a parametric strongly convex function, `SVaiterLib.argminMap`,
+  Lipschitz and differentiable by the implicit function theorem (`Optimization/ParametricArgmin`); the adjoint
+  solution `SVaiterLib.bilevelAdjoint` and the value function `SVaiterLib.bilevelValue` of a bilevel problem with
+  their gradient and smoothness constants (`Optimization/BilevelImplicit`); uniform averages
+  `SVaiterLib.Probability.avg` (Jensen, variance, tower property; bridge to Mathlib's `𝔼`) and stochastic
+  iterations driven by uniformly drawn indices, `SVaiterLib.Probability.IndexedScheme`
+  (`Probability/UniformAvg`, `Probability/IndexedScheme`).
+  They come from the formalization of [dagreou2022bilevel](https://github.com/svaiter/dagreou2022bilevel).
 * `SVaiterLib/Conservative` (namespace `SVaiterLib.Conservative`): conservative set-valued fields and conservative
   mappings, a formalization of J. Bolte, E. Pauwels, *Conservative set valued fields, automatic differentiation,
   stochastic gradient method and deep learning* (arXiv:1909.10300v4), including the Clarke subdifferential

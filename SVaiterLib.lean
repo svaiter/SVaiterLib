@@ -1,6 +1,9 @@
 import SVaiterLib.Analysis.Clarke
+import SVaiterLib.Analysis.CoerciveOperator
 import SVaiterLib.Analysis.Existence
 import SVaiterLib.Analysis.InfDist
+import SVaiterLib.Analysis.LipschitzDeriv
+import SVaiterLib.Analysis.PartialDeriv
 import SVaiterLib.Assumed
 import SVaiterLib.Assumed.Proofs
 import SVaiterLib.Conservative.AEGradient
@@ -48,7 +51,9 @@ import SVaiterLib.OMinimal.WhitneyStratification
 import SVaiterLib.OnlineLearning.ExpertAggregation
 import SVaiterLib.OnlineLearning.RegretMixture
 import SVaiterLib.OnlineLearning.Softmax
+import SVaiterLib.Optimization.BilevelImplicit
 import SVaiterLib.Optimization.FirstOrder
+import SVaiterLib.Optimization.ParametricArgmin
 import SVaiterLib.Optimization.Sign
 import SVaiterLib.Order.Consecutive
 import SVaiterLib.PaperLib.Analysis.AnalyticOMinimality.CellDecomposition
@@ -123,7 +128,9 @@ import SVaiterLib.PaperLib.Probability.StochasticApproximation.RobbinsSiegmund
 import SVaiterLib.PaperLib.Probability.StochasticApproximation.StepSize
 import SVaiterLib.Probability.BlockIndep
 import SVaiterLib.Probability.HoeffdingUnion
+import SVaiterLib.Probability.IndexedScheme
 import SVaiterLib.Probability.PastFubini
+import SVaiterLib.Probability.UniformAvg
 import SVaiterLib.Semialgebraic.Finiteness.Cells
 import SVaiterLib.Semialgebraic.Finiteness.Lojasiewicz
 import SVaiterLib.Semialgebraic.Finiteness.Main
@@ -153,4 +160,9 @@ Mathlib and TauCeti.
   `ΦᵀΦ` on a subspace, distance to a subspace, existence of minimizers of coercive functions, signs and the `ℓ¹`
   subdifferential, first-order conditions for `½ xᵀQx − bᵀx + λ‖Bx‖₁` on a subspace, consecutive elements of a
   finite set (namespace `SVaiterLib`).
+* `SVaiterLib.Analysis.{LipschitzDeriv, CoerciveOperator, PartialDeriv}`, `SVaiterLib.Optimization.{ParametricArgmin,
+  BilevelImplicit}`, `SVaiterLib.Probability.{UniformAvg, IndexedScheme}` — Taylor bounds for Lipschitz derivatives,
+  inverses of coercive operators, partial gradients and Hessian blocks on `E × X`, the argmin map of a parametric
+  strongly convex function (implicit function theorem), the adjoint solution and value function of a bilevel
+  problem, uniform averages and stochastic iterations driven by uniform indices (namespace `SVaiterLib`).
 -/
