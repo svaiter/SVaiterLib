@@ -91,6 +91,25 @@ first. (b) "`D − grad f` is convex valued" is unjustified (`D` is not assumed 
 produces a definable partition with the projection formula; the final refinement to a Whitney stratification is not
 mentioned (it preserves the formula since `P_{T'} P_T = P_{T'}` for `T' ⊆ T`).
 
+**O11. Theorem 8 (th:finiteLength).** The statement assumes only "`D` a definable conservative field"; the proof
+applies Theorem 7 to a potential, which must be definable, and the paper's own Remark (Definability) says a potential
+of a definable field need not be definable. The §4.4 heading says "with definable potential function"; the Lean
+statement assumes it. The proof's "WLOG convex values" needs that `cl conv D` is again a definable conservative field
+(proved); the step `d/dt f(x(t)) = −‖D(x(t))‖²` holds with `‖ẋ(t)‖²`.
+
+**O12. Theorem 10 (t:sgd), model.** With `α_k = 2^{-k}` (positive, `o(1/log k)`), `n = 1`, `f₁ = ⟪a, ·⟫`,
+`D₁ = {a}`, `a ≠ 0`: the iterates converge, are bounded, and `crit_J = ∅`, so the conclusion fails without
+`∑ α_k = ∞` (O2). "Uniformly random" mini-batches are used only through `E[1_{i∈B_k}/|B_k| | ℱ_k] = 1/n`; with
+batches of random size, equal inclusion probabilities do not suffice. `P(B) > 0` is not needed.
+
+**O13. §5, choices for `|·|` at `0`.** `D₆(0) = {0}` or `[0, 1]` with `D₆(x) = {sign x}` elsewhere (after
+Algorithm 1, d)) do not have closed graph, hence are not conservative fields; `[0,1]` at `0` is a conservative field
+for ReLU, and the implementation choice `relu'(0) = 0` is not one by itself but is an admissible choice in it.
+
+**O14. §5–6, minor.** Corollary 7: "manifolds of dimension at most `d − 1`" should read `p − 1`. Proof of
+Theorem 9: "`∂x₁/∂x_{1,…,p} = d₁`" refers to node `p + 1`. Lemma 7 needs nodes with no parents (data). The integral
+formulas (intDfSegment) and in Corollary 7 hold for every `v, w` and every selection, with no definability.
+
 ## Sources and attribution
 
 * PaperLib (google-deepmind/formal-papers, Apache-2.0): material ported with attribution, file by file.
