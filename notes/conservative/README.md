@@ -73,6 +73,24 @@ local boundedness (O1); Measurable selections are not needed (the support functi
 10's proof uses that the convex hull of a conservative field is conservative, which needs Carathéodory's theorem and
 local boundedness (`isConservativeFieldFor_convexHull`).
 
+**O7. Corollary 3, proof.** "(ii) and (iii) are equivalent by Lemma 2" gives only (iii) ⇒ (ii): that `∂^c f` has
+some potential does not by itself make `f` a potential. The real argument is the one given for (ii) ⇒ (i): min = max
+a.e. (Remark 1) and Valadier's Proposition 3, proved here directly (`IsConservativeFieldFor.of_clarkeGrad`).
+
+**O8. Theorem 4 (th:projImpliesChainRule) uses much less than stated.** Neither Whitney (a), nor the frontier
+condition, nor the manifold structure, nor finiteness is used: a countable cover of `ℝ^p` by sets on which `f` has
+local differentiable extensions and the projection formula holds suffices (`chainRuleAlong_of_projection`).
+
+**O9. Theorem 3 (th:stratification).** The projection formula for the Clarke subdifferential uses Whitney (a) of
+the stratification of the *graph* of `f` (as in Bolte–Daniilidis–Lewis–Shiota), not of the stratification of
+`ℝ^p` stated in Definition 6. Proved given such a stratification (`image_starProjection_clarkeGrad`).
+
+**O10. Theorem 5 (t:var), proof.** (a) From "the max of `‖P_{T_x M} v‖` exceeds `m` on a ball" one needs a stratum
+where the selection `H` is continuous before integrating it; the uniform bound needs the function to be stratified
+first. (b) "`D − grad f` is convex valued" is unjustified (`D` is not assumed convex) and unused. (c) The exhaustion
+produces a definable partition with the projection formula; the final refinement to a Whitney stratification is not
+mentioned (it preserves the formula since `P_{T'} P_T = P_{T'}` for `T' ⊆ T`).
+
 ## Sources and attribution
 
 * PaperLib (google-deepmind/formal-papers, Apache-2.0): material ported with attribution, file by file.
