@@ -110,6 +110,18 @@ for ReLU, and the implementation choice `relu'(0) = 0` is not one by itself but 
 Theorem 9: "`∂x₁/∂x_{1,…,p} = d₁`" refers to node `p + 1`. Lemma 7 needs nodes with no parents (data). The integral
 formulas (intDfSegment) and in Corollary 7 hold for every `v, w` and every selection, with no definability.
 
+**O15. Corollary 8, critical set.** Theorem 10 yields convergence to the critical set of
+`D_J = (1/n) conv ∑ BP_{f_i}`, which contains the `BP_J`-critical set (`{0 ∈ (1/n) ∑ BP_{f_i}}`, notation (JBP))
+and can be strictly larger. The literal claim fails for general conservative fields in Theorem 10's setting:
+`J = |·|` on `ℝ` with the conservative field `{sign w}`, `D(0) = {−1, 1}`: the iterates `w_{k+1} = w_k − α_k d_k`
+with `α_k → 0`, `∑ α_k = ∞` converge to `0`, which is `conv D`-critical but `0 ∉ D(0)`. Lean proves Corollary 8 with
+`crit_{D_J}` (`reluNet_sgd_converges`).
+
+**O16. Corollaries 6–7, manifolds.** "Finitely many smooth manifolds of dimension at most `p − 1`": proved with
+definable, pairwise disjoint C¹ submanifolds whose union is exactly the set where `D_f ≠ {∇f}` or `f` is not
+differentiable, by Theorem 1 + dimension theory + cell decomposition (no variational stratification needed). In a
+general o-minimal structure "smooth" can only mean `C^k` for a fixed finite `k`.
+
 ## Sources and attribution
 
 * PaperLib (google-deepmind/formal-papers, Apache-2.0): material ported with attribution, file by file.

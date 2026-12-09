@@ -28,11 +28,13 @@ method and deep learning*, arXiv:1909.10300v4, §6.2.
 
 Corollary 7 is derived from Theorem 9 through the program of Lemma 7. Its nodes are the weights
 (inputs), the data `x_i` (constant nodes with no parent), one node per neuron with elementary
-function `σ_j (⟪row, a_{j-1}⟫ + bias)` of the row, bias and previous activations, and the loss node. The
-field of
-a neuron node is the outer chain rule (Lemma 6) `{s ∇A(u) | s ∈ D_σ(A u)}`, `A` the affine part;
-this is
+function `σ_j (⟪row, a_{j-1}⟫ + bias)` of the row, bias and previous activations, and the loss
+node. The field of a neuron node is the outer chain rule (Lemma 6) `{s ∇A(u) | s ∈ D_σ(A u)}`, `A`
+the affine part (`outerChainField_affine_eq`, with the explicit gradient `gradAffine`); this is
 what backpropagation computes through the pair "affine, activation".
+
+General (vector-valued) activations are in `SVaiterLib.Conservative.BackpropGeneral`;
+definability in `SVaiterLib.Conservative.DefinableAD`.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -472,6 +474,41 @@ theorem contDiff_affine (j : ℕ) : ContDiff ℝ 1 (N.affine j) := by
   unfold affine
   refine ContDiff.add (ContDiff.sum fun c _ ↦ ContDiff.mul ?_ ?_) ?_ <;>
     exact contDiff_piLp_apply 2
+
+/-- The gradient of the affine part of a neuron: the previous activations for the weights of the
+row, `1` for the bias, the weights of the row for the previous activations. -/
+noncomputable def gradAffine (j : ℕ) (u : EuclideanSpace ℝ (Fin ((N.n j + 1) + N.n j))) :
+    EuclideanSpace ℝ (Fin ((N.n j + 1) + N.n j)) :=
+  WithLp.toLp 2 (Fin.addCases
+    (fun c : Fin (N.n j + 1) ↦ Fin.lastCases (motive := fun _ ↦ ℝ) 1
+      (fun c' : Fin (N.n j) ↦ u (Fin.natAdd (N.n j + 1) c')) c)
+    (fun c : Fin (N.n j) ↦ u (Fin.castAdd (N.n j) c.castSucc)))
+
+/-- The pre-activation of a neuron has gradient `gradAffine`. -/
+theorem hasFDerivAt_affine (j : ℕ) (u : EuclideanSpace ℝ (Fin ((N.n j + 1) + N.n j))) :
+    HasFDerivAt (N.affine j) (innerSL ℝ (N.gradAffine j u)) u := by
+  have hp : ∀ i, HasFDerivAt (fun u : EuclideanSpace ℝ (Fin ((N.n j + 1) + N.n j)) ↦ u i)
+      (EuclideanSpace.proj (𝕜 := ℝ) i : EuclideanSpace ℝ _ →L[ℝ] ℝ) u :=
+    fun i ↦ (EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt
+  have h := (HasFDerivAt.sum (u := Finset.univ) fun c _ ↦
+    (hp (Fin.castAdd (N.n j) c.castSucc)).mul (hp (Fin.natAdd (N.n j + 1) c))).add
+      (hp (Fin.castAdd (N.n j) (Fin.last _)))
+  convert h using 1
+  · ext v; simp [affine, Finset.sum_apply]
+  · refine ContinuousLinearMap.ext fun v ↦ ?_
+    simp [gradAffine, PiLp.inner_apply, Fin.sum_univ_add, Fin.sum_univ_castSucc,
+      Finset.sum_add_distrib]
+    simp only [mul_comm (WithLp.ofLp v _)]
+    ring
+
+/-- The node field of a neuron, explicitly: `{s ∇A(u) | s ∈ D_σ(A u)}`. -/
+theorem outerChainField_affine_eq (Dσ : ℝ → Set ℝ) (j : ℕ)
+    (u : EuclideanSpace ℝ (Fin ((N.n j + 1) + N.n j))) :
+    outerChainField (fun u ↦ {fderiv ℝ (N.affine j) u}) Dσ (N.affine j) u =
+      {v | ∃ s ∈ Dσ (N.affine j u), v = s • N.gradAffine j u} := by
+  ext v
+  simp only [outerChainField, mem_singleton_iff, exists_eq_left, mem_ofPred_eq,
+    (N.hasFDerivAt_affine j u).fderiv, adjoint_innerSL_apply_aux]
 
 /-- The conservative fields of the nodes. -/
 noncomputable def nodeD (Dσ : ℕ → ℝ → Set ℝ)
