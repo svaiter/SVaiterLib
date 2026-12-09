@@ -15,26 +15,51 @@ vendored.
 
 ## Correspondence
 
+All names are in namespace `SVaiterLib.Conservative` unless written in full. "Primary definition" =
+`IsConservativeFieldFor`. Paper numbering of arXiv:1909.10300v4 (theorem-like environments share one counter per kind).
+
 | paper | Lean | fidelity |
 |---|---|---|
-| Lemma 1 (th:integrability) | | |
-| Definition 1 (def:conservative) | `IsConservativeField` | clarified (local boundedness, see O1) |
-| Remark 1 (rem:min) | | |
+| §2 Clarke subgradient | `SVaiterLib.clarkeGrad`; `SVaiterLib.clarkeGrad_eq_clarkeGradSubdiff` (= Clarke's definition via `clarkeDirDeriv`), `SVaiterLib.clarkeGrad_eq_convexHull_limGradAvoid` (Clarke Thm 2.5.1) | exact |
+| Lemma 1 (th:integrability) | `aestronglyMeasurable_supportMax`, `intervalIntegrable_supportMax` | exact |
+| Definition 1 (def:conservative) | `IsConservativeField` | clarified (local boundedness, O1) |
+| Remark 1 (rem:min) | `IsConservativeField.integral_supportMin_eq_zero`, `.ae_supportMax_eq_supportMin` | generalized (any path) |
+| Remark 2 (rem:aumannIntegral) | `IsConservativeFieldFor.sub_eq_integral_inner`, `IsConservativeField.integral_inner_eq_zero` | partial (one direction; any selection) |
 | Definition 2 (def:conservativeMapForF) | `IsPotential` | clarified (O1) |
-| Remark 3 (a)–(e) | | |
-| Lemma 2 (lem:chainRuleAC) | `IsConservativeFieldFor` (definition) + equivalence | exact |
-| Theorem 1 (t:Rade) | | |
-| Corollary 1 (cor:clarkeMinimal) | | |
-| Proposition 2 (t:fermat) | | |
+| Remark 3(a),(d),(e) | `IsConservativeField.integral_supportMax_eq`, `IsPotential.locallyLipschitz`, `IsConservativeField.mono`, `.convexHull`, `IsConservativeFieldFor.mono`, `.convexHull` | clarified (O1) |
+| Lemma 2 (lem:chainRuleAC) | `isPotential_iff_forall_chainRuleAlong`, `isConservativeFieldFor_iff_isPotential`, `isConservativeField_iff_exists_isConservativeFieldFor` | exact |
+| Theorem 1 (t:Rade) | `IsConservativeFieldFor.ae_eq_gradient_volume` (also any Haar measure, with differentiability) | exact |
+| Corollary 1 (cor:clarkeMinimal) | `IsConservativeFieldFor.clarkeGrad_minimal` | exact |
+| Proposition 2 (t:fermat) + remark | `IsConservativeFieldFor.zero_mem_convexHull_of_isLocalExtr`, `absField_convexHull_needed` | exact |
 | Definition 4 (path differentiability) | `IsPathDifferentiable` | exact |
-| Corollary 3 (cor:clarkeCharacterization) | | |
-| Corollary 4 (integrability) | | |
-| Proposition 3 (some path differentiable functions) | | |
+| Corollary 3 (cor:clarkeCharacterization) | `isPathDifferentiable_tfae`, `IsConservativeFieldFor.of_clarkeGrad` (Valadier) | exact (O7) |
+| Corollary 4 (integrability) | `exists_sub_eq_const_of_clarkeGrad_subset` | exact |
+| Proposition 3 (i)–(iii) | `isPathDifferentiable_of_convexOn`, `_of_concaveOn`, `_of_isClarkeRegularAt`, `_of_neg_isClarkeRegularAt`, `_of_isProxRegularAt`, `_of_neg_isProxRegularAt` | generalized (locally Lipschitz) |
+| Proposition 3 (iv) | PENDING (needs Whitney stratifications) | |
+| Example end of §3.2 | `isConservativeFieldFor_exoticField` | exact |
 | Definition 5 (def:DIjacobian) | `IsConservativeMappingFor` | exact |
-| Lemma 3–6, Corollary 5 (§3.3) | | |
-| §4 (o-minimal structures, stratifications, Theorems 2–8) | | |
-| §5 (Theorem 9, Corollary 6) | | |
-| §6 (Theorem 10, Corollaries 7–8) | | |
+| Remark 4, Lemma 3 | `IsConservativeFieldFor.isConservativeMappingFor`, `isConservativeMappingFor_rowAggregate` | exact |
+| Lemma 4 (lem:projRowJacobian) | `IsConservativeMappingFor.chainRuleAlong_rowField`, `.isConservativeFieldFor_rowField_of` | corrected (O3) |
+| Lemma 5 (lem:compositionJacobian) | `IsConservativeMappingFor.comp` | generalized (O5 typo) |
+| Lemma 6 (lem:compositionSubgradient) | `isConservativeFieldFor_outerChainField` | corrected (O4) |
+| Corollary 5 (c:sumRule) | `isConservativeFieldFor_sum` | exact |
+| §4.1 o-minimal structure | `IsPaperOMinimal`, `isPaperOMinimal_iff` (= `Real.IsOMinimalCollection`), `isPaperOMinimal_semialgebraic` | exact |
+| §4.1 stratifications, Whitney (a) | `IsSubmanifold`, `tangentSpace`, `IsStratification`, `HasWhitneyA` (`Tame/Stratification`) | clarified (encoding) |
+| Definition 6 (def:projectionFormula) | `HasVariationalStratification` | exact |
+| Theorem 3 (th:stratification) | `image_starProjection_clarkeGrad`, `hasVariationalStratification_clarkeGrad` (given the stratification); existence PENDING | partial |
+| Theorem 4 (th:projImpliesChainRule) | `isConservativeFieldFor_of_hasVariationalStratification`, `chainRuleAlong_of_projection` | clarified (O8) |
+| Theorem 5 (t:var) | PENDING | |
+| Theorem 6 (th:morseSard) | `finite_criticalValues` | exact |
+| Theorem 7 (th:KLinequality) | `exists_KL` (also `exists_KL_of_norm_le`) | exact |
+| Theorem 8 (th:finiteLength) | `finiteLength` | corrected (O11) |
+| Algorithms 1–3 | `Program`, `Program.forward`, `Program.reverse` | exact |
+| Theorem 9 (l:autodiff) | `Program.isConservativeFieldFor_forwardField`, `.isConservativeFieldFor_backwardField`, `.backwardField_eq_forwardField` | exact |
+| Remark after Theorem 9 | `outerChainField_absMax_zero`, `not_convex_remarkSet` | exact |
+| Corollary 6 | `Program.ae_eq_gradient_forwardField`, `Program.eval_sub_eq_integral`, `Program.exists_submanifolds_forwardField_eq_gradient` | clarified (O16) |
+| Theorem 10 (t:sgd) | `sgd_converges_definable` (abstract: `sgd_converges`), `IsMiniBatchSGD`, `ae_isKushnerClarkNoise_of_bounded_of_log` (Benaïm Prop. 4.4) | corrected (O2, O12) |
+| Lemma 7 | `FFNet.program_eval`, `GFFNet.program_eval` | exact |
+| Corollary 7 (l:BP) | `FFNet.isConservativeFieldFor_bpField`, `.isConservativeFieldFor_bpEmpLoss`, `.ae_eq_gradient_bpEmpLoss`, `.empLoss_sub_eq_integral`, `FFNet.exists_submanifolds_bpField_eq_gradient`, `GFFNet.isConservativeFieldFor_bpField` | clarified (O14, O16) |
+| Corollary 8 | `reluNet_sgd_converges` | corrected (O15) |
 
 ## Statement observations
 
