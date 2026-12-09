@@ -1,7 +1,12 @@
 /- Ported to SVaiterLib from PaperLib (google-deepmind/formal-papers, Apache-2.0), commit
 b2c4f738f3933a9eb0929fd7f27a98fd92eaa729, file `PaperLib/Optimization/VariationalAnalysis/ClarkeJacobian.lean`:
 https://github.com/google-deepmind/formal-papers/blob/b2c4f738f3933a9eb0929fd7f27a98fd92eaa729/PaperLib/Optimization/VariationalAnalysis/ClarkeJacobian.lean
-Changes: `PaperLib.*` imports renamed to `SVaiterLib.PaperLib.*`; anything else is listed below. -/
+Changes: `PaperLib.*` imports renamed to `SVaiterLib.PaperLib.*`; anything else is listed below.
+* `bouligandJacobianAvoid`, `mem_convexHull_of_tendsto` and
+  `clarkeSubdiff_subset_convexHull_bouligandJacobianAvoid` made public (were `private`), with docstrings, for
+  `SVaiterLib/Analysis/Clarke.lean` and `SVaiterLib/Conservative/Lemmas.lean`.
+* `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` is now a `public import` (needed by the statement of
+  `clarkeSubdiff_subset_convexHull_bouligandJacobianAvoid`). -/
 module
 
 public import SVaiterLib.PaperLib.Optimization.VariationalAnalysis.HilbertClarke
@@ -16,7 +21,7 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Calculus.Rademacher
 import TauCeti.Analysis.Convex.Caratheodory
 
@@ -55,7 +60,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Private Helpers -/
 
-private def bouligandJacobianAvoid (G : E → F) (S : Set E) (x : E) : Set (E →L[ℝ] F) :=
+/-- Limiting Jacobians along sequences avoiding `S`: limits of `fderiv ℝ G (u k)` along `u k → x`,
+`u k ∉ S`, `G` differentiable at `u k`. -/
+def bouligandJacobianAvoid (G : E → F) (S : Set E) (x : E) : Set (E →L[ℝ] F) :=
   {M | ∃ u : ℕ → E, Tendsto u atTop (𝓝 x) ∧ (∀ k, u k ∉ S ∧ DifferentiableAt ℝ G (u k)) ∧
     Tendsto (fun k ↦ fderiv ℝ G (u k)) atTop (𝓝 M)}
 
@@ -112,7 +119,9 @@ private lemma exists_eval_eq_of_dual_clm [FiniteDimensional ℝ E] (Λ : (E →L
     (LinearMap.toContinuousLinearMap : Module.Dual ℝ E ≃ₗ[ℝ] (E →L[ℝ] ℝ)).toLinearMap
   ⟨(Module.evalEquiv ℝ E).symm g, fun ξ ↦ (Module.apply_evalEquiv_symm_apply ℝ E ξ g).symm⟩
 
-private lemma mem_convexHull_of_tendsto {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+/-- If `xs n ∈ convexHull (T n)` with `T n` in a fixed compact set, `xs n → x`, and every limit of
+points of a subsequence of `T` lies in the compact set `S`, then `x ∈ convexHull S`. -/
+theorem mem_convexHull_of_tendsto {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] {S K : Set V} (hS : IsCompact S) (hK : IsCompact K) {T : ℕ → Set V}
     (hTK : ∀ n, T n ⊆ K) {xs : ℕ → V} (hx : ∀ n, xs n ∈ convexHull ℝ (T n)) {x : V}
     (hlim : Tendsto xs atTop (𝓝 x)) (hlimT : ∀ {a : ℕ → V} {a₀ : V} {φ : ℕ → ℕ}, StrictMono φ →
@@ -602,7 +611,9 @@ private lemma diff_div_le_of_ae_fderiv_le [FiniteDimensional ℝ E] [MeasurableS
       ((hf.continuousOn.continuousAt (Metric.isOpen_ball.mem_nhds
         (Metric.ball_subset_ball (by linarith) hy))).tendsto.comp hw_t)) (.of_forall hw_bound))
 
-private lemma clarkeSubdiff_subset_convexHull_bouligandJacobianAvoid [FiniteDimensional ℝ E]
+/-- Clarke's Theorem 2.5.1 (null-set version, dual form): the Clarke subdifferential is contained in the
+convex hull of the limiting Jacobians along sequences avoiding any Haar-null set `S`. -/
+theorem clarkeSubdiff_subset_convexHull_bouligandJacobianAvoid [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [Measure.IsAddHaarMeasure μ] {f : E → ℝ}
     {S : Set E} (hS : μ S = 0) {K : ℝ≥0} {U : Set E} {x : E} (hU : U ∈ 𝓝 x)
     (hf : LipschitzOnWith K f U) :
