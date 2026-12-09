@@ -51,6 +51,28 @@ exist. Lemma 2 assumes local boundedness; the Lean definitions include it.
 the cited stochastic approximation results require (e.g. `α_k = 0` satisfies the stated hypothesis). The
 probabilistic model of the mini-batches is described in words only.
 
+**O3. Lemma 4 (lem:projRowJacobian).** Definition 5 puts no topological condition on a conservative mapping, so
+its rows need not be conservative fields (which have closed graph and nonempty compact values): on `ℝ`, `F = 0`,
+`J(0) = {h ↦ c h : c ∈ [0, 1)}`, `J(x) = {0}` otherwise, is a conservative mapping for `F` (an absolutely
+continuous curve has zero velocity at almost every time it spends at `0`), and its row at `0` is `[0, 1)`; with
+`J ≡ ∅` the rows are empty. The chain rule for the rows always holds
+(`IsConservativeMappingFor.chainRuleAlong_rowField`); the row is a conservative field when `J` is locally bounded
+with closed graph and nonempty values (`isConservativeFieldFor_rowField_of`).
+
+**O4. Lemma 6 (lem:compositionSubgradient).** If `D_F` is only a set of matrices whose rows are conservative fields
+(rather than the product of its rows, as in Lemma 3), `D_F(x)ᵀ D_g(F(x))` need not be closed: `F = (0, 0)` on `ℝ`,
+`D_F(0) = {(a, a) : a ∈ [0, 1)} ∪ {(1, 0), (0, 1)}`, `D_F(x) = {0}` otherwise (rows: `[0, 1]` at `0`), `g(y) = y₁ + y₂`,
+`D_g = {(1, 1)}` give `[0, 2)` at `0`. Proved under: `D_F` a conservative mapping, locally bounded with closed graph
+and nonempty values (`isConservativeFieldFor_outerChainField`); this covers the product case.
+
+**O5. Typos.** Lemma 5: `J₂ : ℝ^p ⇉ ℝ^{l×m}` should read `ℝ^m ⇉ ℝ^{l×m}`. Lemma 6: `[D_F(γ(t))]_i` should read
+`[D_F]_i`. Lemma 2: `D_f(x(t))` should read `D(x(t))`. End of §3.2: "`D(x) = 0` otherwise" means `{0}`.
+
+**O6. Proofs that use more than they state.** Theorem 1's proof uses measurability and integrability that rely on
+local boundedness (O1); Measurable selections are not needed (the support functions are semicontinuous). Theorem
+10's proof uses that the convex hull of a conservative field is conservative, which needs Carathéodory's theorem and
+local boundedness (`isConservativeFieldFor_convexHull`).
+
 ## Sources and attribution
 
 * PaperLib (google-deepmind/formal-papers, Apache-2.0): material ported with attribution, file by file.
