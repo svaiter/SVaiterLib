@@ -16,12 +16,15 @@ o-minimal input of arXiv:1909.10300v4, Theorem 3.
   `whitneyBad X Y`, `graphWhitneyBad f X Y`: the points of `Y` where it fails (for the graphs).
 * `WhitneyBadSetLemma D`, `WhitneyBadSetLemmaGraph D`: the **bad-set lemma** for `D` (Kurdyka–Raby, Loi):
   for definable `C¹` submanifolds `∅ ≠ Y ⊆ cl X \ X`, the bad set is definable of dimension `< dim Y`.
-  These are `Prop`s, **not proved here**: they are the hypotheses of the main theorem.
+  These are `Prop`s, the hypotheses of the main theorem here; they are proved for every o-minimal
+  structure in `SVaiterLib.OMinimal.BadSetLemma` (`whitneyBadSetLemma`) and
+  `SVaiterLib.OMinimal.BadSetGraph` (`whitneyBadSetLemmaGraph`).
 * `PartialStrat`: the invariant of the construction.
 
 ## Main results
 
-* `exists_whitneyStratification`: the stratification theorem, conditional on the bad-set lemma.
+* `exists_whitneyStratification_of_badSet`: the stratification theorem, conditional on the bad-set lemma (the
+  unconditional form is `exists_whitneyStratification` in `SVaiterLib.OMinimal.WhitneyStratification`).
 
 ## Construction
 
@@ -124,7 +127,8 @@ variable {D : Real.OMinimalStructure}
 /-- **Whitney (a) bad-set lemma** (Kurdyka–Raby, Loi; van den Dries–Miller, *Geometric categories and
 o-minimal structures*, 4.8), for `D`: for definable `C¹` submanifolds `X`, `Y` of `ℝ^n` with
 `∅ ≠ Y ⊆ cl X \ X`, the set of points of `Y` where `(X, Y)` is not Whitney-(a) regular is definable of
-dimension `< dim Y`. Not proved here: it is the hypothesis of the stratification theorem below. -/
+dimension `< dim Y`. The hypothesis of the stratification theorem below; proved for every o-minimal
+structure in `SVaiterLib.OMinimal.BadSetLemma` (`whitneyBadSetLemma`). -/
 def WhitneyBadSetLemma (D : Real.OMinimalStructure) : Prop :=
   ∀ (n : ℕ) (X Y : Set (EuclideanSpace ℝ (Fin n))), D.IsDefinableEuclidean X →
     D.IsDefinableEuclidean Y → IsSubmanifold 1 X → IsSubmanifold 1 Y → Y ⊆ closure X \ X →
@@ -137,8 +141,8 @@ def graphWhitneyBad {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ) (X Y : Se
 
 /-- **The bad-set lemma for graphs**: the instance of `WhitneyBadSetLemma` for the graphs `graph f|X`,
 `graph f|Y` in `ℝ^{n+1}` (definable `C¹` submanifolds when `f` is definable, continuous and `C¹` on `X` and
-`Y`), projected back to `Y`. Not proved here (it follows from `WhitneyBadSetLemma` by transporting along
-the linear isometry `WithLp 2 (ℝ^n × ℝ) ≃ ℝ^{n+1}`). -/
+`Y`), projected back to `Y`. Proved for every o-minimal structure in `SVaiterLib.OMinimal.BadSetGraph`
+(`whitneyBadSetLemmaGraph`), by transporting along the linear isometry `WithLp 2 (ℝ^n × ℝ) ≃ ℝ^{n+1}`. -/
 def WhitneyBadSetLemmaGraph (D : Real.OMinimalStructure) : Prop :=
   ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℝ) (X Y : Set (EuclideanSpace ℝ (Fin n))),
     D.IsDefinableEuclideanFun univ f → Continuous f → D.IsDefinableEuclidean X →
@@ -462,7 +466,7 @@ satisfying `WhitneyBadSetLemma D` and `WhitneyBadSetLemmaGraph D`, finitely many
 `ℝ^n` and a continuous definable `f : ℝ^n → ℝ`, there is a finite `C¹` stratification `(M i)` of `ℝ^n`
 (definable strata, frontier condition) compatible with `𝒜`, Whitney-(a) regular, such that `f` is `C¹` on
 every stratum and the graph stratification `(graph f|M i)` is Whitney-(a) regular. -/
-theorem exists_whitneyStratification (hW : WhitneyBadSetLemma D) (hWg : WhitneyBadSetLemmaGraph D)
+theorem exists_whitneyStratification_of_badSet (hW : WhitneyBadSetLemma D) (hWg : WhitneyBadSetLemmaGraph D)
     (𝒜 : Finset (Set (EuclideanSpace ℝ (Fin n)))) (h𝒜 : ∀ A ∈ 𝒜, D.IsDefinableEuclidean A)
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : D.IsDefinableEuclideanFun univ f) (hfc : Continuous f) :
     ∃ (N : ℕ) (M : Fin N → Set (EuclideanSpace ℝ (Fin n))), IsStratification 1 M ∧ HasWhitneyA M ∧

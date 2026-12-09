@@ -35,7 +35,7 @@ All names are in namespace `SVaiterLib.Conservative` unless written in full. "Pr
 | Corollary 3 (cor:clarkeCharacterization) | `isPathDifferentiable_tfae`, `IsConservativeFieldFor.of_clarkeGrad` (Valadier) | exact (O7) |
 | Corollary 4 (integrability) | `exists_sub_eq_const_of_clarkeGrad_subset` | exact |
 | Proposition 3 (i)–(iii) | `isPathDifferentiable_of_convexOn`, `_of_concaveOn`, `_of_isClarkeRegularAt`, `_of_neg_isClarkeRegularAt`, `_of_isProxRegularAt`, `_of_neg_isProxRegularAt` | generalized (locally Lipschitz) |
-| Proposition 3 (iv) | `isPathDifferentiable_of_definable` | exact (conditional on the Whitney bad-set lemmas, in progress) |
+| Proposition 3 (iv) | `isPathDifferentiable_of_definable`, `isConservativeFieldFor_clarkeGrad_of_definable` | exact |
 | Example end of §3.2 | `isConservativeFieldFor_exoticField` | exact |
 | Definition 5 (def:DIjacobian) | `IsConservativeMappingFor` | exact |
 | Remark 4, Lemma 3 | `IsConservativeFieldFor.isConservativeMappingFor`, `isConservativeMappingFor_rowAggregate` | exact |
@@ -46,9 +46,9 @@ All names are in namespace `SVaiterLib.Conservative` unless written in full. "Pr
 | §4.1 o-minimal structure | `IsPaperOMinimal`, `isPaperOMinimal_iff` (= `Real.IsOMinimalCollection`), `isPaperOMinimal_semialgebraic` | exact |
 | §4.1 stratifications, Whitney (a) | `IsSubmanifold`, `tangentSpace`, `IsStratification`, `HasWhitneyA` (`Tame/Stratification`) | clarified (encoding) |
 | Definition 6 (def:projectionFormula) | `HasVariationalStratification` | exact |
-| Theorem 3 (th:stratification) | `hasVariationalStratification_clarkeGrad_of_definable`; analytic part `image_starProjection_clarkeGrad` | specialized (C¹; conditional on the Whitney bad-set lemmas, in progress) |
+| Theorem 3 (th:stratification) | `hasVariationalStratification_clarkeGrad_of_definable`; analytic part `image_starProjection_clarkeGrad`; Whitney stratifications `SVaiterLib.OMinimal.exists_whitneyStratification`, bad-set lemmas `SVaiterLib.OMinimal.whitneyBadSetLemma`, `whitneyBadSetLemmaGraph` | specialized (C¹) |
 | Theorem 4 (th:projImpliesChainRule) | `isConservativeFieldFor_of_hasVariationalStratification`, `chainRuleAlong_of_projection` | clarified (O8) |
-| Theorem 5 (t:var) | `IsConservativeFieldFor.hasVariationalStratification_of_definable` | specialized (C¹; conditional on the Whitney bad-set lemmas, in progress) |
+| Theorem 5 (t:var) | `IsConservativeFieldFor.hasVariationalStratification_of_definable` | specialized (C¹) |
 | Theorem 6 (th:morseSard) | `finite_criticalValues` | exact |
 | Theorem 7 (th:KLinequality) | `exists_KL` (also `exists_KL_of_norm_le`) | exact |
 | Theorem 8 (th:finiteLength) | `finiteLength` | corrected (O11) |

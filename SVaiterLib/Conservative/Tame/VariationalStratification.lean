@@ -17,9 +17,11 @@ use of Theorem 1), not along the paper's ODE argument.
   has dimension `< k`.
 * `IsConservativeFieldFor.dimE_pfBad_lt`: on a `C¹` stratum of dimension `k`, `dim (pfBad M f D) < k`.
 * `IsConservativeFieldFor.exists_goodCover`: exhaustion by induction on the dimension.
-* `IsConservativeFieldFor.hasVariationalStratification_of_definable`: **Theorem 5**, with `C¹` strata,
-  conditional on the Whitney (a) bad-set lemma (`WhitneyBadSetLemma S`, `WhitneyBadSetLemmaGraph S`), which is
-  only used to make the final stratification Whitney.
+* `IsConservativeFieldFor.hasVariationalStratification_of_definable`: **Theorem 5**, with `C¹` strata
+  (unconditional). `IsConservativeFieldFor.hasVariationalStratification_of_definable_of_badSet` derives it
+  from the Whitney (a) bad-set lemmas (`WhitneyBadSetLemma S`, `WhitneyBadSetLemmaGraph S`) taken as
+  hypotheses; they are only used to make the final stratification Whitney, and are proved in
+  `SVaiterLib.OMinimal.BadSetLemma` / `BadSetGraph`.
 
 ## Proof
 
@@ -197,14 +199,14 @@ strata `f` is `C¹` and `Proj_{T_x M} D(x) = {grad_M f (x)}` for every `x` in ev
 Conditional on the Whitney (a) bad-set lemma for `S` (`WhitneyBadSetLemma S`, `WhitneyBadSetLemmaGraph S`),
 used only to make the final stratification Whitney. Proof: the "alternative proof" remark (Theorem 1 on each
 stratum, exhaustion by dimension), not the paper's ODE argument. -/
-theorem IsConservativeFieldFor.hasVariationalStratification_of_definable (hW : WhitneyBadSetLemma S)
+theorem IsConservativeFieldFor.hasVariationalStratification_of_definable_of_badSet (hW : WhitneyBadSetLemma S)
     (hWg : WhitneyBadSetLemmaGraph S) {D : (𝔼 p) → Set (𝔼 p)} {f : (𝔼 p) → ℝ}
     (hD : IsConservativeFieldFor D f) (hDd : IsDefinableSetValued S D) (hfd : IsDefinableFunIn S f) :
     HasVariationalStratification 1 f D := by
   obtain ⟨𝒬, h𝒬, hcov⟩ := hD.exists_goodCover hDd hfd (p + 1) univ
     (Real.OMinimalStructure.IsDefinableEuclidean.univ S p)
     ((dimE_le_ambient _).trans_lt (by exact_mod_cast Nat.lt_succ_self p))
-  obtain ⟨n, M, hM, hWM, hfM, -, -, hadapt⟩ := exists_whitneyStratification hW hWg 𝒬
+  obtain ⟨n, M, hM, hWM, hfM, -, -, hadapt⟩ := exists_whitneyStratification_of_badSet hW hWg 𝒬
     (fun P hP ↦ (h𝒬 P hP).1) (isDefinableFunIn_iff_isDefinableEuclideanFun.mp hfd)
     hD.locallyLipschitz.continuous
   refine ⟨n, M, hM, hWM, hfM, fun i x hx ↦ ?_⟩
@@ -212,6 +214,14 @@ theorem IsConservativeFieldFor.hasVariationalStratification_of_definable (hW : W
   have hMP : M i ⊆ P := (hadapt i P hP).resolve_right fun h ↦ disjoint_left.mp h hx hxP
   exact image_starProjection_eq_of_forall hx (hfM i) (hD.nonempty x)
     fun v hv ↦ ((h𝒬 P hP).2 x hxP v hv).mono hMP
+
+/-- **Theorem 5** (t:var) of Bolte–Pauwels, unconditional, with `C¹` strata: a definable conservative field
+with a definable potential admits a variational (Whitney `C¹`) stratification. -/
+theorem IsConservativeFieldFor.hasVariationalStratification_of_definable {D : (𝔼 p) → Set (𝔼 p)}
+    {f : (𝔼 p) → ℝ} (hD : IsConservativeFieldFor D f) (hDd : IsDefinableSetValued S D)
+    (hfd : IsDefinableFunIn S f) : HasVariationalStratification 1 f D :=
+  hD.hasVariationalStratification_of_definable_of_badSet (SVaiterLib.OMinimal.whitneyBadSetLemma S)
+    (SVaiterLib.OMinimal.whitneyBadSetLemmaGraph S) hDd hfd
 
 end Euclidean
 
