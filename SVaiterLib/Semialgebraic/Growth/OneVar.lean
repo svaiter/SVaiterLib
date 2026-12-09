@@ -66,7 +66,7 @@ theorem exists_le_abs_eval_of_ne_zero {p : Polynomial ℝ} (hp : p ≠ 0) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ t₀ : ℝ, 0 ≤ t₀ ∧ ∀ t, t₀ ≤ t → δ ≤ |p.eval t| := by
   rcases lt_or_ge 0 p.degree with hdeg | hdeg
   · -- nonconstant: `|p(t)| → ∞`
-    obtain ⟨a, ha⟩ := eventually_atTop.mp ((Polynomial.abs_tendsto_atTop p hdeg).eventually_ge_atTop 1)
+    obtain ⟨a, ha⟩ := eventually_atTop.mp ((Polynomial.abs_tendsto_atTop (P := p) hdeg).eventually_ge_atTop 1)
     exact ⟨1, one_pos, max a 0, le_max_right _ _, fun t ht => ha t (le_of_max_le_left ht)⟩
   · -- constant
     have hC := Polynomial.eq_C_of_degree_le_zero hdeg

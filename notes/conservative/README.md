@@ -1,0 +1,58 @@
+# Conservative set valued fields (Bolte–Pauwels, arXiv:1909.10300v4)
+
+J. Bolte, E. Pauwels, *Conservative set valued fields, automatic differentiation, stochastic gradient method and
+deep learning*, Math. Program. 188 (2021) 19–51, arXiv:1909.10300v4 (2020-04-09). Not a paper of S. Vaiter: it is
+integrated in SVaiterLib (modules `SVaiterLib/Conservative/`, namespace `SVaiterLib.Conservative`), with no paper
+repository and no explorer page. The arXiv licence is the non-exclusive distribution licence: the TeX is not
+vendored.
+
+## Setting
+
+* `ℝ^p` is replaced by any finite-dimensional real inner product space `E`; matrices by `E →L[ℝ] F`.
+* Primary definition: `IsConservativeFieldFor D f`, the chain rule along absolutely continuous curves (Lemma 2),
+  with the standing assumptions (closed graph, nonempty compact values) and local boundedness. The paper's
+  integral definitions (Definitions 1–2) are `IsConservativeField`, `IsPotential`; they are proved equivalent.
+
+## Correspondence
+
+| paper | Lean | fidelity |
+|---|---|---|
+| Lemma 1 (th:integrability) | | |
+| Definition 1 (def:conservative) | `IsConservativeField` | clarified (local boundedness, see O1) |
+| Remark 1 (rem:min) | | |
+| Definition 2 (def:conservativeMapForF) | `IsPotential` | clarified (O1) |
+| Remark 3 (a)–(e) | | |
+| Lemma 2 (lem:chainRuleAC) | `IsConservativeFieldFor` (definition) + equivalence | exact |
+| Theorem 1 (t:Rade) | | |
+| Corollary 1 (cor:clarkeMinimal) | | |
+| Proposition 2 (t:fermat) | | |
+| Definition 4 (path differentiability) | `IsPathDifferentiable` | exact |
+| Corollary 3 (cor:clarkeCharacterization) | | |
+| Corollary 4 (integrability) | | |
+| Proposition 3 (some path differentiable functions) | | |
+| Definition 5 (def:DIjacobian) | `IsConservativeMappingFor` | exact |
+| Lemma 3–6, Corollary 5 (§3.3) | | |
+| §4 (o-minimal structures, stratifications, Theorems 2–8) | | |
+| §5 (Theorem 9, Corollary 6) | | |
+| §6 (Theorem 10, Corollaries 7–8) | | |
+
+## Statement observations
+
+**O1. Local boundedness.** Remark 3(d) asserts that a conservative field (closed graph, nonempty compact values)
+is locally bounded, citing [Borwein–Moors, Lemma 3], and deduces that potentials are locally Lipschitz. Closed graph
+and compact values do not imply local boundedness, even for conservative fields: on `ℝ²`, `D(x) = {0}` except on
+the axis `{(s, 0) : s ≠ 0}`, where `D(s, 0) = {0, (0, 1/s)}`, has closed graph and compact values, every circulation
+integral of Definition 1 exists and vanishes, and it is a conservative field for `f = 0` (chain rule: the times
+where a curve is on the axis with a nonzero vertical velocity form a null set); it is unbounded near the origin.
+On `ℝ`, `D(x) = {1/x}`, `D(0) = {0}` has closed graph and compact values, but its circulation integrals need not
+exist. Lemma 2 assumes local boundedness; the Lean definitions include it.
+
+**O2. Step sizes in Theorem 10 (t:sgd).** The hypothesis `α_k = o(1/log k)` does not include `∑ α_k = ∞`, which
+the cited stochastic approximation results require (e.g. `α_k = 0` satisfies the stated hypothesis). The
+probabilistic model of the mini-batches is described in words only.
+
+## Sources and attribution
+
+* PaperLib (google-deepmind/formal-papers, Apache-2.0): material ported with attribution, file by file.
+* lean-OMIN (github.com/tonysf/lean-OMIN): no licence file as of 2026-12-02 (commit 6fb90e5), so no code is copied;
+  mathematical arguments are re-derived and cited.
