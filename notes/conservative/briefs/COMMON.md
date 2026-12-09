@@ -18,7 +18,8 @@ Notes and statement observations: `notes/conservative/README.md`.
   "Changes:" header comment saying so.
 * Only edit the files assigned to you. Other agents work in parallel on other files in the same directory.
 * Do NOT run `lake build` on the whole project, and never `lake clean` or `lake update`. Check your file with
-  `cd /home/svaiter/code/mypubs/lib && . scripts/env.sh && lake env lean SVaiterLib/Conservative/YourFile.lean`.
+  `cd /home/svaiter/code/mypubs/lib && . scripts/env.sh && lake env lean -DautoImplicit=false -DmaxSynthPendingDepth=3 SVaiterLib/Conservative/YourFile.lean`
+  (plain `lake env lean` ignores the lakefile options), and finally `lake build <YourModule>` (single module).
   If your file imports another new (non-ported) module, build that one module first:
   `lake build SVaiterLib.Conservative.Basic` (building a single named module is fine).
 * Style: Mathlib style, `autoImplicit false`, module docstring with the paper's statement numbers and TeX labels,
