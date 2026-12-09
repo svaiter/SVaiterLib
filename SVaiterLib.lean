@@ -10,14 +10,17 @@ import SVaiterLib.Conservative.BackpropGeneral
 import SVaiterLib.Conservative.Basic
 import SVaiterLib.Conservative.Calculus
 import SVaiterLib.Conservative.Circulation
+import SVaiterLib.Conservative.ClarkeJacobian
 import SVaiterLib.Conservative.Curves
 import SVaiterLib.Conservative.DeepLearning
 import SVaiterLib.Conservative.DefinableAD
 import SVaiterLib.Conservative.Dynamics
+import SVaiterLib.Conservative.Jacobian
 import SVaiterLib.Conservative.KushnerClarkLog
 import SVaiterLib.Conservative.Lemmas
 import SVaiterLib.Conservative.PathDifferentiable
 import SVaiterLib.Conservative.SGD
+import SVaiterLib.Conservative.Selection
 import SVaiterLib.Conservative.Tame.AEGradientOpen
 import SVaiterLib.Conservative.Tame.Definable
 import SVaiterLib.Conservative.Tame.DefinableClarke

@@ -63,7 +63,9 @@ only makes the theorems that carry it vacuous, visibly.
 * `SVaiterLib/Conservative` (namespace `SVaiterLib.Conservative`): conservative set-valued fields and conservative
   mappings, a formalization of J. Bolte, E. Pauwels, *Conservative set valued fields, automatic differentiation,
   stochastic gradient method and deep learning* (arXiv:1909.10300v4), including the Clarke subdifferential
-  (`SVaiterLib.clarkeGrad`, `Analysis/Clarke`), the a.e. gradient theorem, calculus rules, path-differentiable
+  (`SVaiterLib.clarkeGrad`, `Analysis/Clarke`), the a.e. gradient theorem (also for conservative Jacobians,
+  `Conservative/Jacobian`), Clarke Jacobians of definable and semialgebraic maps (`Conservative/ClarkeJacobian`),
+  selection Jacobians (`Conservative/Selection`), calculus rules, path-differentiable
   and definable functions, variational stratifications (Theorems 3 and 5), Morse–Sard, KL and finite length for
   definable conservative fields, automatic differentiation and backpropagation, and mini-batch SGD convergence.
   Correspondence table and statement observations in `notes/conservative/`.

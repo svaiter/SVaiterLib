@@ -9,6 +9,10 @@ vendored.
 ## Setting
 
 * `ℝ^p` is replaced by any finite-dimensional real inner product space `E`; matrices by `E →L[ℝ] F`.
+* Conservative mappings (`IsConservativeMappingFor`) need no inner product: their domain is any real normed space.
+* Outside the paper: the selection Jacobian of a continuous selection of finitely many `C¹` maps (Bolte–Pauwels,
+  NeurIPS 2020) is conservative, without semialgebraicity (`Conservative/Selection`,
+  `isConservativeMappingFor_selectionJacobian`).
 * Primary definition: `IsConservativeFieldFor D f`, the chain rule along absolutely continuous curves (Lemma 2),
   with the standing assumptions (closed graph, nonempty compact values) and local boundedness. The paper's
   integral definitions (Definitions 1–2) are `IsConservativeField`, `IsPotential`; they are proved equivalent.
@@ -40,6 +44,8 @@ All names are in namespace `SVaiterLib.Conservative` unless written in full. "Pr
 | Definition 5 (def:DIjacobian) | `IsConservativeMappingFor` | exact |
 | Remark 4, Lemma 3 | `IsConservativeFieldFor.isConservativeMappingFor`, `isConservativeMappingFor_rowAggregate` | exact |
 | Lemma 4 (lem:projRowJacobian) | `IsConservativeMappingFor.chainRuleAlong_rowField`, `.isConservativeFieldFor_rowField_of` | corrected (O3) |
+| Theorem 1 (t:Rade), Jacobian form | `IsConservativeMappingFor.ae_eq_fderiv` (finite-dimensional normed `E`, `F`), `.ae_eq_fderiv_pi` (rows, `E → (ι → ℝ)`) | generalized (conservative mappings) |
+| Proposition 3 (iv), Jacobian form | `isConservativeMappingFor_clarkeJacobian_of_definable`, `_of_isSemialgebraicMap`, `_of_rows`; `hasClosedGraph_clarkeJacobian`, `locallyBounded_clarkeJacobian`, `clarkeJacobian_nonempty` (`VariationalAnalysis.clarkeJacobian`) | generalized (maps, row by row) |
 | Lemma 5 (lem:compositionJacobian) | `IsConservativeMappingFor.comp` | generalized (O5 typo) |
 | Lemma 6 (lem:compositionSubgradient) | `isConservativeFieldFor_outerChainField` | corrected (O4) |
 | Corollary 5 (c:sumRule) | `isConservativeFieldFor_sum` | exact |

@@ -24,7 +24,7 @@ The paper works on `ℝ^p`; here `E` is any finite-dimensional real inner produc
   integrating `D` along absolutely continuous paths from `0`.
 * `SVaiterLib.Conservative.IsPathDifferentiable f`: Definition 4, `f` admits a conservative field.
 * `SVaiterLib.Conservative.IsConservativeMappingFor J F`: Definition 5 (def:DIjacobian), conservative mappings
-  `J : E → Set (E →L[ℝ] F)` for a locally Lipschitz `F : E → F`.
+  `J : E → Set (E →L[ℝ] F)` for a locally Lipschitz `F : E → F` (here `E` may be any real normed space).
 * `SVaiterLib.Conservative.IsCritical D x`: `0 ∈ D x` (`D`-critical point).
 
 The equivalence of the primary definition with Definitions 1–2 is
@@ -115,13 +115,21 @@ def IsPathDifferentiable (f : E → ℝ) : Prop := ∃ D : E → Set E, IsConser
 /-- `x` is `D`-critical: `0 ∈ D x` (arXiv:1909.10300v4, §3.1, after Proposition 2). -/
 def IsCritical (D : E → Set E) (x : E) : Prop := (0 : E) ∈ D x
 
+section Mapping
+
+-- Conservative mappings need no inner product on the domain: `E` is any real normed space here.
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+
 /-- **Conservative mapping**, arXiv:1909.10300v4, Definition 5 (def:DIjacobian): `F : E → F` is locally Lipschitz
 and, along every absolutely continuous curve `γ : [0, 1] → E`, for almost all `t`, `F ∘ γ` is differentiable at
-`t` with `(F ∘ γ)'(t) = V (γ'(t))` for all `V ∈ J (γ t)`. -/
+`t` with `(F ∘ γ)'(t) = V (γ'(t))` for all `V ∈ J (γ t)`. The domain `E` is any real normed space (the
+definition uses no inner product). -/
 structure IsConservativeMappingFor (J : E → Set (E →L[ℝ] F)) (G : E → F) : Prop where
   locallyLipschitz : LocallyLipschitz G
   chainRule : ∀ γ : ℝ → E, AbsolutelyContinuousOnInterval γ 0 1 →
     ∀ᵐ t, t ∈ Icc (0 : ℝ) 1 →
       DifferentiableAt ℝ (G ∘ γ) t ∧ ∀ V ∈ J (γ t), deriv (G ∘ γ) t = V (deriv γ t)
+
+end Mapping
 
 end SVaiterLib.Conservative
